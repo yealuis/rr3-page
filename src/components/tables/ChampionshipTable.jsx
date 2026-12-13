@@ -19,7 +19,7 @@ const ChampionshipTable = ({ championshipStandings, raceEvent, selectedDate }) =
         <tbody>
           {championshipStandings.map((driver, index) => (
             <tr key={driver.name} className={`${styles.tr} ${styles.championshipRow}`}>
-              <td className={styles.td}>{index + 1}</td>
+              <td className={`${styles.td} ${styles.positionCell} ${index === 0 ? styles.goldPosition : index === 1 ? styles.silverPosition : index === 2 ? styles.bronzePosition : ""}`}>{index + 1}</td>
               <td className={styles.td}>{driver.name}</td>
               <td className={styles.td}>{driver.country}</td>
               <td className={`${styles.td} ${styles.totalPoints}`}>{driver.totalPoints}</td>

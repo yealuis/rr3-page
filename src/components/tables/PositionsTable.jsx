@@ -25,9 +25,16 @@ const PositionsTable = ({ type, driverData }) => {
   const renderTableRows = () => (
     driverData.map((driver) => {
       const rowClass = ["Contrarreloj", "Autocross", "Cara a Cara"].includes(type) && driver.exceeds107 ? `${styles.tr} ${styles.over107}` : styles.tr;
+      const podiumClass = driver.position === 1
+        ? styles.goldPosition
+        : driver.position === 2
+          ? styles.silverPosition
+          : driver.position === 3
+            ? styles.bronzePosition
+            : "";
       return (
         <tr className={rowClass} key={`${driver.position}-${driver.name}`}>
-          <td className={styles.td}>{driver.position}</td>
+          <td className={`${styles.td} ${styles.positionCell} ${podiumClass}`}>{driver.position}</td>
           <td className={styles.td}>{driver.name}</td>
           <td className={styles.td}>{driver.mainResult}</td>
           {type === "Copa" && <td className={styles.td}>{driver.fastLap}</td>}

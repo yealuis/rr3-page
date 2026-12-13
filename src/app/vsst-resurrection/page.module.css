@@ -1,0 +1,17 @@
+.resurrection {
+  background-image: url('/black-road-texture.webp');
+  background-size: contain;
+  background-position: center;
+}
+
+.link {
+  display: flex;
+  width: 100%;
+  margin: 1rem;
+  font-size: 1.5rem;
+  justify-content: center;
+}
+
+.span {
+  text-align: center;
+}

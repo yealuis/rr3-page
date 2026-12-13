@@ -967,3 +967,108 @@ export const VSSTEnduranceGT = [
     ]
   }
 ]
+
+export const VSSTRE = [
+  {
+    temporada: 1,
+    nroFechas: 10,
+    fechas: [
+      {
+        date: "Fecha 1",
+        type: "Contrarreloj",
+        circuit: "Susuka Circuit (East Circuit)",
+        country: "Japon",
+        group: "Amateur",
+        serie: "Reto de pura serie",
+        level: "Nivel 5",
+        cars: ["Ford Focus RS"],
+        results: [
+          {
+            name: "The Sticker.",
+            time: "00:46.090",
+            country: "VEN",
+          },
+          {
+            name: "The Rock.",
+            time: "00:46.449",
+            country: "VEN",
+          },
+          {
+            name: "Brujo.",
+            time: "00:46.629",
+            country: "VEN",
+          },
+          {
+            name: "Doner92.",
+            time: "00:46:823",
+            country: "VEN",
+          },
+          {
+            name: "Cojechivas.",
+            time: "00:46.090",
+            country: "VEN",
+          },
+          {
+            name: "NaziRacing.",
+            time: "00:46:621",
+            country: "VEN",
+          },
+        ]
+      },
+      {
+        date: "Fecha 2",
+        type: "Copa",
+        circuit: "Melbourne",
+        country: "Australia",
+        group: "Experto",
+        serie: "Enfrentamiento de prestigio",
+        level: "Nivel 1",
+        cars: ["Mercedes-Benz SLS AMG GT3"],
+        results: [
+          {
+            name: "The Rock.",
+            totalTime: "01:49.131",
+            fastLap: "00:52.485",
+            country: "VEN",
+          },
+          {
+            name: "El Mollejas.",
+            totalTime: "01:49.685",
+            fastLap: "00:52.472",
+            country: "VEN",
+          },
+          {
+            name: "Brujo.",
+            totalTime: "01:49.711",
+            fastLap: "00:52.617",
+            country: "VEN",
+          },
+          {
+            name: "The Sticker.",
+            totalTime: "01:51.176",
+            fastLap: "00:53.360",
+            country: "VEN",
+          },
+          {
+            name: "NaziRacing.",
+            totalTime: "01:51.531",
+            fastLap: "00:53.703",
+            country: "VEN",
+          },
+          {
+            name: "Doner92.",
+            totalTime: "01:51.609",
+            fastLap: "00:53.650",
+            country: "VEN",
+          },
+          {
+            name: "Cojechivas.",
+            totalTime: "01:53.343",
+            fastLap: "00:54.066",
+            country: "VEN",
+          },
+        ]
+      },
+    ]
+  }
+]

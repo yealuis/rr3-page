@@ -1,14 +1,26 @@
 .positionsDiv {
-  background-color: gold;
-  padding: 4rem;
+  width: min(1180px, calc(100% - 32px));
+  max-width: 100%;
+  min-width: 0;
+  margin: 24px auto;
+  background: #ffffff;
+  padding: 28px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  border: 1px solid #e6e9ef;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(31, 41, 55, 0.08);
+  box-sizing: border-box;
 }
 
 .title {
   text-align: center;
-  padding-bottom: 2rem;
+  padding: 0 0 20px;
+  color: #172033;
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
 }
 
 .tr {
@@ -16,13 +28,84 @@
 }
 
 .trTitle {
-  background-color: brown;
+  background: linear-gradient(135deg, #252d3d, #111827);
   color: white;
 }
 
 .td, .th {
-  padding: 1rem 2rem;
+  padding: 12px 14px;
   text-align: center;
+  border-bottom: 1px solid #edf0f4;
+  white-space: nowrap;
+}
+
+.th {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.table {
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  table-layout: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: #263044;
+  font-size: 0.92rem;
+  background: #fff;
+}
+
+.table tbody tr {
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.table tbody tr:nth-child(even) {
+  background: #fafbfc;
+}
+
+.table tbody tr:hover {
+  background: #f3f7ff;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.table tbody tr:last-child .td {
+  border-bottom: 0;
+}
+
+.positionCell {
+  font-weight: 800;
+  color: #111827;
+}
+
+.podiumRow {
+  font-weight: 600;
+}
+
+.podiumRow .positionCell {
+  border-radius: 999px;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.12);
+}
+
+.goldPosition {
+  background: #d9a514;
+}
+
+.silverPosition {
+  background: #8e99a8;
+}
+
+.bronzePosition {
+  background: #b66c35;
 }
 
 .tdBar {
@@ -30,12 +113,12 @@
 }
 
 .over107 {
-  background-color: rgba(255, 0, 0, 0.2);
+  background-color: rgba(255, 0, 0, 0.08) !important;
+}
 
-  .td {
-    color: #ff0000;
-    font-weight: bold;
-  }
+.over107 .td {
+  color: #c24141;
+  font-weight: bold;
 }
 
 .ambulance {
@@ -45,13 +128,15 @@
 }
 
 .totalPoints {
-  font-weight: bold;
-  background-color: lightyellow;
+  font-weight: 800;
+  background-color: #edf4ff;
+  color: #1d4ed8;
 }
 
 .championshipRow:nth-child(1) .totalPoints {
-  background-color: gold;
-  font-size: 1.1em;
+  background-color: #fff1bd;
+  color: #8a6200;
+  font-size: 1.05em;
 }
 
 .championshipRow:nth-child(2) .totalPoints {
@@ -59,14 +144,48 @@
 }
 
 .championshipRow:nth-child(3) .totalPoints {
-  background-color: #cd7f32;
+  background-color: #f5dfcf;
+  color: #8d4b20;
 }
 
 .selectorContainer {
+  width: min(1180px, calc(100% - 32px));
   margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #e6e9ef;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(31, 41, 55, 0.06);
   text-align: center;
-  padding: 15px;
-  border-radius: 8px;
+}
+
+.selectorContainer label {
+  color: #4b5565;
+  font-weight: 700;
+}
+
+.selectorContainer select {
+  min-width: 230px;
+  padding: 10px 38px 10px 12px;
+  border: 1px solid #d8dde6;
+  border-radius: 10px;
+  background: #fff;
+  color: #1f2937;
+  font-size: 0.95rem;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.selectorContainer select:focus,
+.selectorContainer select:hover {
+  border-color: #7c91bd;
+  box-shadow: 0 0 0 3px rgba(82, 113, 166, 0.12);
 }
 
 .selector {
@@ -86,54 +205,68 @@
 }
 
 .selectedDate {
-  background-color: lightyellow;
-  font-weight: bold;
+  background-color: #edf4ff !important;
+  color: #1d4ed8;
+  font-weight: 800;
 }
 
 /* Estilos para la tabla de diferencias */
 .deltaTable {
-  margin-top: 2rem;
-  width: 100%;
+  margin: 24px auto;
+  width: min(1180px, calc(100% - 32px));
   background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  padding: 20px;
+  border: 1px solid #e6e9ef;
+  border-radius: 18px;
+  box-shadow: 0 12px 32px rgba(31, 41, 55, 0.08);
+  padding: 24px;
   box-sizing: border-box;
 }
 
 .deltaTable h2 {
   text-align: center;
-  margin-bottom: 1rem;
-  color: #333;
-  font-size: 1.5rem;
+  margin-bottom: 16px;
+  color: #172033;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
   font-weight: bold;
 }
 
 .deltaTableInner {
-  width: 100rem;
+  width: 100%;
+  min-width: 620px;
   border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.deltaTable .scrollTable {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 .barContainer {
   position: relative;
   width: 100%;
-  background-color: white;
-  height: 24px;
-  border-radius: 4px;
+  background: linear-gradient(90deg, #edf1f7 1px, transparent 1px);
+  background-size: 10% 100%;
+  height: 32px;
+  border-radius: 999px;
   overflow: hidden;
 }
 
 .deltaBar {
   height: 100%;
-  background: brown;
+  background: linear-gradient(90deg, #66739a, #25304a);
   transition: width 0.5s ease;
   position: relative;
   z-index: 1;
+  border-radius: 999px;
+  min-width: 0;
 }
 
 .scaleMarker {
   position: absolute;
   top: 0;
+  left: 0;
   height: 100%;
   width: 1px;
   background-color: rgba(0, 0, 0, 0.2);
@@ -150,9 +283,27 @@
 }
 
 .scaleInner {
-  width: calc(100% - 50px);
+  width: 100%;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: #666;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.scaleInner span {
+  flex: 1;
+  text-align: center;
+}
+
+.scaleInner span:first-child {
+  text-align: left;
+}
+
+.scaleInner span:last-child {
+  text-align: right;
 }
 
 .gapLabel {
@@ -165,58 +316,106 @@
 
 .carImage {
   position: absolute;
-  top: -12px;
-  left: 100%;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%) scaleX(-1);
   z-index: 2;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.scaleMarker .carImage {
+  right: auto;
+  left: 0;
 }
 
 .deltaTableInner th:nth-child(1),
 .deltaTableInner td:nth-child(1) {
-  width: 10%;
+  width: 20%;
 }
 
 .deltaTableInner th:nth-child(2),
 .deltaTableInner td:nth-child(2) {
-  width: 10%;
+  width: 20%;
+}
+
+.deltaTableInner th:nth-child(3),
+.deltaTableInner td:nth-child(3) {
+  width: 60%;
+}
+
+.scrollTable {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-radius: 12px;
+  border: 1px solid #edf0f4;
+  scrollbar-width: thin;
+  scrollbar-color: #bcc4d2 #f4f6f8;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* --- Hacemos las tablas desplazables en móviles --- */
 @media (max-width: 1080px) {
   .positionsDiv {
+    width: calc(100% - 16px);
+    max-width: calc(100% - 16px);
+    margin: 12px auto;
     padding: 1rem;
+    border-radius: 14px;
   }
   .title {
     font-size: 1.2rem;
     padding-bottom: 1rem;
   }
   .deltaTable {
+    width: calc(100% - 16px);
+    margin: 12px auto;
     padding: 8px;
+    border-radius: 14px;
   }
   .deltaTable h2 {
     font-size: 1rem;
     margin-bottom: 0.5rem;
   }
   .td, .th {
-    padding: 0.4rem 0.7rem;
-    font-size: 0.85rem;
+    padding: 0.35rem 0.3rem;
+    font-size: 0.72rem;
+    white-space: normal;
   }
   .ambulance {
     font-size: 1.2rem;
     padding: 0 0.7rem;
   }
   .scrollTable {
-    width: 100vw;
+    width: 100%;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    margin-left: -8px;
-    margin-right: -8px;
+    overflow-y: hidden;
+    margin: 0;
   }
   .deltaTableInner, .table {
     font-size: 0.78rem;
-    min-width: 320px;
+  }
+  .td, .th {
+    white-space: nowrap;
   }
   .selectorContainer {
+    width: calc(100% - 16px);
+    margin: 12px auto;
     padding: 8px;
     font-size: 0.95rem;
+  }
+  .selectorContainer select {
+    width: 100%;
+    min-width: 0;
+  }
+  .selectorContainer label {
+    width: calc(50% - 5px);
+  }
+  .scaleInner {
+    font-size: 0.58rem;
   }
 }

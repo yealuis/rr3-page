@@ -40,7 +40,7 @@ const RaceEvents = ({ raceEvent, pointsSystem, selectedDate: selectedDateProp, s
       case "Contrarreloj":
       case "Autocross":
       case "Cara a Cara":
-        return timeToMilliseconds(driver.time);
+        return timeToMilliseconds(driver.time || driver.totalTime);
       case "Copa":
         return timeToMilliseconds(driver.totalTime);
       case "Resistencia":
@@ -58,7 +58,7 @@ const RaceEvents = ({ raceEvent, pointsSystem, selectedDate: selectedDateProp, s
       case "Contrarreloj":
       case "Autocross":
       case "Cara a Cara":
-        return driver.time || "-";
+        return driver.time || driver.totalTime || "-";
       case "Copa":
         return driver.totalTime || "-";
       case "Resistencia":
@@ -197,8 +197,8 @@ const RaceEvents = ({ raceEvent, pointsSystem, selectedDate: selectedDateProp, s
   return (
     <div>
       <div className={styles.selectorContainer}>
-        <label>Seleccionar Temporada: </label>
-        <select value={selectedSeasonIdx} onChange={handleSeasonChange}>
+        <label htmlFor="season-selector">Temporada</label>
+        <select id="season-selector" value={selectedSeasonIdx} onChange={handleSeasonChange}>
           {raceEvent
             .sort((a, b) => a.temporada - b.temporada) // Ordena por número de temporada
             .map((season, idx) => (
@@ -207,8 +207,8 @@ const RaceEvents = ({ raceEvent, pointsSystem, selectedDate: selectedDateProp, s
               </option>
             ))}
         </select>
-        <label>Seleccionar Fecha: </label>
-        <select value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)}>
+        <label htmlFor="date-selector">Fecha</label>
+        <select id="date-selector" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)}>
           {uniqueDates.map((date, index) => (
             <option key={index} value={date}>{date}</option>
           ))}

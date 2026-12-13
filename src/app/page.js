@@ -14,6 +14,12 @@ export default function Home() {
             </div>
             <h2 className={styles.subtitle}>VSST</h2>
           </Link>
+          <Link href="/vsst-resurrection" className={styles.link}>
+            <div className={styles.imageContainer}>
+              <Image src="/vsst.webp" alt="VSST-resurrection" fill sizes="25vw" className={styles.image}/>
+            </div>
+            <h2 className={styles.subtitle}>VSST Resurrección</h2>
+          </Link>
           <Link href="/midnight" className={styles.link}>
             <div className={styles.imageContainer}>
               <Image src="/midnight.webp" alt="Midnight" fill sizes="25vw" className={styles.image}/>
