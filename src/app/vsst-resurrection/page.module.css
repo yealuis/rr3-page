@@ -1,7 +1,8 @@
 .resurrection {
+  padding-bottom: 1rem;
   background-image: url('/black-road-texture.webp');
   background-size: contain;
-  background-position: center;
+  background-repeat: repeat-y;
 }
 
 .link {
