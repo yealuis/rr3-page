@@ -1027,13 +1027,13 @@ export const VSSTRE = [
         results: [
           {
             name: "The Rock",
-            totalTime: "01:47.893",
+            totalTime: "01:47.483",
             fastLap: "00:51.719",
             country: "VEN",
           },
           {
             name: "El Mollejas",
-            totalTime: "01:47.483",
+            totalTime: "01:47.751",
             fastLap: "00:51.537",
             country: "VEN",
           },
